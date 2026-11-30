@@ -1,5 +1,9 @@
 package com.grupo.empleados
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -37,7 +41,14 @@ fun Navegacion(modelo: EmpleadosViewModel) {
         volverALista("Empleado eliminado")
     }
 
-    NavHost(navController = nav, startDestination = Rutas.LISTA) {
+    NavHost(
+        navController = nav,
+        startDestination = Rutas.LISTA,
+        enterTransition = { slideInHorizontally { it } + fadeIn() },
+        exitTransition = { fadeOut() },
+        popEnterTransition = { fadeIn() },
+        popExitTransition = { slideOutHorizontally { it } + fadeOut() }
+    ) {
         composable(Rutas.LISTA) {
             PantallaLista(
                 empleados = modelo.empleados,

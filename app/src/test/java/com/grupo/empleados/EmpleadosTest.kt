@@ -53,4 +53,10 @@ class EmpleadosTest {
         assertEquals(listOf(5, 2).sorted(), buscar(empleadosEjemplo, "", "Sistemas").map { it.id }.sorted())
         assertEquals(listOf(1), buscar(empleadosEjemplo, "ana tor", "").map { it.id })
     }
+
+    @Test
+    fun promedioDeSalarios() {
+        assertEquals(824, promedioSalario(empleadosEjemplo))
+        assertEquals(0, promedioSalario(emptyList()))
+    }
 }

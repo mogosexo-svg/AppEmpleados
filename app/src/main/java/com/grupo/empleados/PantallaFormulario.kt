@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -56,30 +57,34 @@ fun PantallaFormulario(
         Column(
             Modifier.fillMaxSize().padding(espacio).imePadding()
                 .verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Campo("Nombres", nombres, mostrados["nombres"]) { nombres = it }
-            Campo("Apellidos", apellidos, mostrados["apellidos"]) { apellidos = it }
-            Campo("Cédula", cedula, mostrados["cedula"], KeyboardType.Number) { cedula = it }
-            Campo("Cargo", cargo, mostrados["cargo"]) { cargo = it }
-            Text("Departamento")
-            Row(
-                Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                departamentos.forEach { opcion ->
-                    FilterChip(
-                        selected = departamento == opcion,
-                        onClick = { departamento = opcion },
-                        label = { Text(opcion) }
-                    )
-                }
+            Seccion("Datos personales") {
+                Campo("Nombres", nombres, mostrados["nombres"]) { nombres = it }
+                Campo("Apellidos", apellidos, mostrados["apellidos"]) { apellidos = it }
+                Campo("Cédula", cedula, mostrados["cedula"], KeyboardType.Number) { cedula = it }
+                Campo("Correo", correo, mostrados["correo"], KeyboardType.Email) { correo = it }
+                Campo("Teléfono", telefono, mostrados["telefono"], KeyboardType.Phone) { telefono = it }
             }
-            mostrados["departamento"]?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-            Campo("Correo", correo, mostrados["correo"], KeyboardType.Email) { correo = it }
-            Campo("Teléfono", telefono, mostrados["telefono"], KeyboardType.Phone) { telefono = it }
-            Campo("Salario", salario, mostrados["salario"], KeyboardType.Decimal) { salario = it }
-            Campo("Fecha de ingreso (dd/mm/aaaa)", fecha, mostrados["fecha"]) { fecha = it }
+            Seccion("Datos laborales") {
+                Campo("Cargo", cargo, mostrados["cargo"]) { cargo = it }
+                Text("Departamento")
+                Row(
+                    Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    departamentos.forEach { opcion ->
+                        FilterChip(
+                            selected = departamento == opcion,
+                            onClick = { departamento = opcion },
+                            label = { Text(opcion) }
+                        )
+                    }
+                }
+                mostrados["departamento"]?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                Campo("Salario", salario, mostrados["salario"], KeyboardType.Decimal) { salario = it }
+                Campo("Fecha de ingreso (dd/mm/aaaa)", fecha, mostrados["fecha"]) { fecha = it }
+            }
             Button(
                 onClick = {
                     intento = true
@@ -88,7 +93,7 @@ fun PantallaFormulario(
                         onGuardar(empleado)
                     }
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().height(52.dp)
             ) { Text("Guardar") }
         }
     }

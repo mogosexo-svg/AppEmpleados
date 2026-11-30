@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -18,7 +17,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -38,17 +39,28 @@ fun PantallaDetalle(
             if (empleado == null) {
                 Text("No se encontró el empleado.")
             } else {
-                Text(empleado.nombreCompleto, style = MaterialTheme.typography.headlineSmall)
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Cédula: ${empleado.cedula}")
-                        Text("Cargo: ${empleado.cargo}")
-                        Text("Departamento: ${empleado.departamento}")
-                        Text("Correo: ${empleado.correo}")
-                        Text("Teléfono: ${empleado.telefono}")
-                        Text("Salario: $${empleado.salario}")
-                        Text("Fecha de ingreso: ${empleado.fechaIngreso}")
-                    }
+                Column(
+                    Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Avatar(empleado, 96.dp)
+                    Text(
+                        empleado.nombreCompleto,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(empleado.cargo)
+                    Etiqueta(empleado.departamento)
+                }
+                Seccion("Contacto") {
+                    Dato("Correo", empleado.correo)
+                    Dato("Teléfono", empleado.telefono)
+                }
+                Seccion("Datos laborales") {
+                    Dato("Cédula", empleado.cedula)
+                    Dato("Salario", "$${empleado.salario}")
+                    Dato("Fecha de ingreso", empleado.fechaIngreso)
                 }
                 Button(onClick = onEditar, modifier = Modifier.fillMaxWidth()) { Text("Editar") }
                 OutlinedButton(onClick = { confirmar = true }, modifier = Modifier.fillMaxWidth()) {

@@ -54,3 +54,6 @@ fun buscar(lista: List<Empleado>, texto: String, departamento: String) =
         it.nombreCompleto.contains(texto.trim(), ignoreCase = true) &&
             (departamento.isEmpty() || it.departamento == departamento)
     }.sortedBy { it.apellidos.lowercase() }
+
+fun promedioSalario(lista: List<Empleado>) =
+    if (lista.isEmpty()) 0 else (lista.sumOf { it.salario.toDouble() } / lista.size).toInt()
